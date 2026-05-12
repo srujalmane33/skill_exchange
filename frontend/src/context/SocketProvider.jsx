@@ -29,7 +29,7 @@ export const SocketProvider = ({ children }) => {
       return undefined;
     }
 
-    const nextSocket = io(import.meta.env.VITE_SOCKET_URL || undefined, {
+    const nextSocket = io(import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || undefined, {
       auth: { token },
       transports: ['websocket', 'polling'],
     });

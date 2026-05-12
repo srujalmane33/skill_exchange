@@ -8,12 +8,10 @@ const userRouter = require("./routes/userRoutes.js");
 const chatRouter = require("./routes/chatRoutes.js");
 const { initSocket } = require("./socket.js");
 const { globalLimiter } = require("./middleware/rateLimiter.js");
+const { corsOptions } = require("./config/corsOptions.js");
 
 require("dotenv").config();
-app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    credentials: true
-}));
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Trust the first proxy (e.g. Render, Vercel, Heroku) so rate limiting works correctly

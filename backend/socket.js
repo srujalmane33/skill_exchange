@@ -2,6 +2,7 @@ const { Server } = require("socket.io");
 const jwt = require("jsonwebtoken");
 const User = require("./models/User.js");
 const Message = require("./models/Message.js");
+const { isAllowedOrigin } = require("./config/corsOptions.js");
 
 let io;
 const activeUsers = new Map();
@@ -77,7 +78,9 @@ const serializeMessage = (message, sender, recipient) => ({
 const initSocket = (server) => {
     io = new Server(server, {
         cors: {
-            origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(",") : "*",
+            origin(origin, callback) {
+                callback(null, isAllowedOrigin(origin));
+            },
             methods: ["GET", "POST"]
         }
     });

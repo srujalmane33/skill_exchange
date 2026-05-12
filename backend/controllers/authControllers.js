@@ -65,7 +65,7 @@ const loginUser = async (req, res) => {
             });
         } else {
             return res.status(401).json({
-                message: "Invalid Email"
+                message: "Invalid email or password"
             });
         }
     }

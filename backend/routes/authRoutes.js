@@ -5,6 +5,6 @@ const { authLimiter } = require("../middleware/rateLimiter.js");
 
 // Apply stricter rate limits to auth routes
 Router.post("/register", authLimiter, RegisterUser);
-Router.post("/login", authLimiter, loginUser);
+Router.post("/login", loginUser);
 
 module.exports = Router;
